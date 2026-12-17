@@ -1,0 +1,365 @@
+{
+  "model_version": "20261217022043-de9629eb",
+  "data_source": "synthetic",
+  "threshold": 0.2,
+  "test": {
+    "accuracy": 0.69,
+    "precision": 0.4222222222222222,
+    "recall": 0.7916666666666666,
+    "f1": 0.5507246376811594,
+    "roc_auc": 0.7819353070175438,
+    "pr_auc": 0.5287911917636412,
+    "brier": 0.1487640100880509,
+    "confusion_matrix": [
+      [
+        100,
+        52
+      ],
+      [
+        10,
+        38
+      ]
+    ]
+  },
+  "test_at_0.5": {
+    "accuracy": 0.775,
+    "precision": 0.5454545454545454,
+    "recall": 0.375,
+    "f1": 0.4444444444444444,
+    "roc_auc": 0.7819353070175438,
+    "pr_auc": 0.5287911917636412,
+    "brier": 0.1487640100880509,
+    "confusion_matrix": [
+      [
+        137,
+        15
+      ],
+      [
+        30,
+        18
+      ]
+    ]
+  },
+  "baseline_no_skill": {
+    "accuracy": 0.24,
+    "precision": 0.24,
+    "recall": 1.0,
+    "f1": 0.3870967741935484,
+    "roc_auc": 0.5,
+    "pr_auc": 0.24,
+    "brier": 0.18239999999999998,
+    "confusion_matrix": [
+      [
+        0,
+        152
+      ],
+      [
+        0,
+        48
+      ]
+    ]
+  },
+  "confidence_95": {
+    "roc_auc": [
+      0.7007501090378124,
+      0.8563183068158177
+    ],
+    "pr_auc": [
+      0.3958114004339722,
+      0.6847903562033629
+    ]
+  },
+  "test_all_models_at_0.5": {
+    "Logistic Regression": {
+      "accuracy": 0.775,
+      "precision": 0.6666666666666666,
+      "recall": 0.125,
+      "f1": 0.21052631578947367,
+      "roc_auc": 0.7827576754385965,
+      "pr_auc": 0.5371811332626711,
+      "brier": 0.15212375097874128,
+      "confusion_matrix": [
+        [
+          149,
+          3
+        ],
+        [
+          42,
+          6
+        ]
+      ]
+    },
+    "Decision Tree": {
+      "accuracy": 0.65,
+      "precision": 0.36904761904761907,
+      "recall": 0.6458333333333334,
+      "f1": 0.4696969696969697,
+      "roc_auc": 0.7297834429824561,
+      "pr_auc": 0.448506534394427,
+      "brier": 0.21182729761541025,
+      "confusion_matrix": [
+        [
+          99,
+          53
+        ],
+        [
+          17,
+          31
+        ]
+      ]
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.775,
+      "precision": 0.56,
+      "recall": 0.2916666666666667,
+      "f1": 0.3835616438356164,
+      "roc_auc": 0.7838541666666666,
+      "pr_auc": 0.5212599227816705,
+      "brier": 0.14753809418807057,
+      "confusion_matrix": [
+        [
+          141,
+          11
+        ],
+        [
+          34,
+          14
+        ]
+      ]
+    },
+    "Random Forest": {
+      "accuracy": 0.715,
+      "precision": 0.43283582089552236,
+      "recall": 0.6041666666666666,
+      "f1": 0.5043478260869565,
+      "roc_auc": 0.7676809210526315,
+      "pr_auc": 0.48288603300232635,
+      "brier": 0.19537834764794695,
+      "confusion_matrix": [
+        [
+          114,
+          38
+        ],
+        [
+          19,
+          29
+        ]
+      ]
+    }
+  },
+  "permutation_importance": [
+    {
+      "feature": "data_used",
+      "importance": 0.17212381296222204,
+      "std": 0.048416884534620286
+    },
+    {
+      "feature": "calls_made",
+      "importance": 0.10866183944675883,
+      "std": 0.033521305455300354
+    },
+    {
+      "feature": "age",
+      "importance": 0.03067125115328817,
+      "std": 0.032619189953072364
+    },
+    {
+      "feature": "estimated_salary",
+      "importance": 0.0013166865562896776,
+      "std": 0.010141363010239187
+    },
+    {
+      "feature": "state",
+      "importance": -0.00237855635050603,
+      "std": 0.011275938542490193
+    },
+    {
+      "feature": "city",
+      "importance": -0.00237855635050603,
+      "std": 0.011275938542490193
+    },
+    {
+      "feature": "telecom_partner",
+      "importance": -0.003749639063949761,
+      "std": 0.005504217993401472
+    },
+    {
+      "feature": "gender",
+      "importance": -0.008626383710390317,
+      "std": 0.005067487717506843
+    },
+    {
+      "feature": "num_dependents",
+      "importance": -0.017141229121742672,
+      "std": 0.020510102435576556
+    },
+    {
+      "feature": "sms_sent",
+      "importance": -0.01906770449096639,
+      "std": 0.006392195857122658
+    }
+  ],
+  "groups": [
+    {
+      "attribute": "gender",
+      "group": "F",
+      "customers": 99,
+      "churners": 29,
+      "churn_rate": 0.2929292929,
+      "flagged_rate": 0.4444444444,
+      "recall": 0.7931034483,
+      "false_positive_rate": 0.3
+    },
+    {
+      "attribute": "gender",
+      "group": "M",
+      "customers": 101,
+      "churners": 19,
+      "churn_rate": 0.1881188119,
+      "flagged_rate": 0.4554455446,
+      "recall": 0.7894736842,
+      "false_positive_rate": 0.3780487805
+    },
+    {
+      "attribute": "telecom_partner",
+      "group": "Airtel",
+      "customers": 56,
+      "churners": 12,
+      "churn_rate": 0.2142857143,
+      "flagged_rate": 0.4642857143,
+      "recall": 0.75,
+      "false_positive_rate": 0.3863636364
+    },
+    {
+      "attribute": "telecom_partner",
+      "group": "BSNL",
+      "customers": 50,
+      "churners": 13,
+      "churn_rate": 0.26,
+      "flagged_rate": 0.46,
+      "recall": 0.6923076923,
+      "false_positive_rate": 0.3783783784
+    },
+    {
+      "attribute": "telecom_partner",
+      "group": "Reliance Jio",
+      "customers": 40,
+      "churners": 11,
+      "churn_rate": 0.275,
+      "flagged_rate": 0.5,
+      "recall": 1.0,
+      "false_positive_rate": 0.3103448276
+    },
+    {
+      "attribute": "telecom_partner",
+      "group": "Vodafone",
+      "customers": 54,
+      "churners": 12,
+      "churn_rate": 0.2222222222,
+      "flagged_rate": 0.3888888889,
+      "recall": 0.75,
+      "false_positive_rate": 0.2857142857
+    },
+    {
+      "attribute": "state",
+      "group": "Delhi",
+      "customers": 38,
+      "churners": 10,
+      "churn_rate": 0.2631578947,
+      "flagged_rate": 0.3684210526,
+      "recall": 0.6,
+      "false_positive_rate": 0.2857142857
+    },
+    {
+      "attribute": "state",
+      "group": "Karnataka",
+      "customers": 31,
+      "churners": 4,
+      "churn_rate": 0.1290322581,
+      "flagged_rate": 0.3870967742,
+      "recall": 1.0,
+      "false_positive_rate": 0.2962962963
+    },
+    {
+      "attribute": "state",
+      "group": "Maharashtra",
+      "customers": 32,
+      "churners": 5,
+      "churn_rate": 0.15625,
+      "flagged_rate": 0.5625,
+      "recall": 0.6,
+      "false_positive_rate": 0.5555555556
+    },
+    {
+      "attribute": "state",
+      "group": "Tamil Nadu",
+      "customers": 32,
+      "churners": 7,
+      "churn_rate": 0.21875,
+      "flagged_rate": 0.3125,
+      "recall": 0.8571428571,
+      "false_positive_rate": 0.16
+    },
+    {
+      "attribute": "state",
+      "group": "Telangana",
+      "customers": 31,
+      "churners": 7,
+      "churn_rate": 0.2258064516,
+      "flagged_rate": 0.5161290323,
+      "recall": 0.8571428571,
+      "false_positive_rate": 0.4166666667
+    },
+    {
+      "attribute": "state",
+      "group": "West Bengal",
+      "customers": 36,
+      "churners": 15,
+      "churn_rate": 0.4166666667,
+      "flagged_rate": 0.5555555556,
+      "recall": 0.8666666667,
+      "false_positive_rate": 0.3333333333
+    },
+    {
+      "attribute": "age_band",
+      "group": "31-45",
+      "customers": 51,
+      "churners": 8,
+      "churn_rate": 0.1568627451,
+      "flagged_rate": 0.5294117647,
+      "recall": 0.625,
+      "false_positive_rate": 0.511627907
+    },
+    {
+      "attribute": "age_band",
+      "group": "46-60",
+      "customers": 57,
+      "churners": 12,
+      "churn_rate": 0.2105263158,
+      "flagged_rate": 0.2631578947,
+      "recall": 0.5,
+      "false_positive_rate": 0.2
+    },
+    {
+      "attribute": "age_band",
+      "group": "61+",
+      "customers": 44,
+      "churners": 9,
+      "churn_rate": 0.2045454545,
+      "flagged_rate": 0.3181818182,
+      "recall": 0.8888888889,
+      "false_positive_rate": 0.1714285714
+    },
+    {
+      "attribute": "age_band",
+      "group": "<=30",
+      "customers": 48,
+      "churners": 19,
+      "churn_rate": 0.3958333333,
+      "flagged_rate": 0.7083333333,
+      "recall": 1.0,
+      "false_positive_rate": 0.5172413793
+    }
+  ],
+  "cv_pr_auc_without_gender_location": 0.6148154551671681
+}

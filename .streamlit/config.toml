@@ -1,0 +1,9 @@
+[server]
+maxUploadSize = 5
+headless = true
+
+[client]
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,204 @@
+{
+  "model_version": "20261217022043-de9629eb",
+  "trained_at_utc": "2026-12-17T02:20:43+00:00",
+  "data_source": "synthetic",
+  "data_sha256": "9833056d413391cabaeefe92c2e86b05b72d1ba0acffd335eaf13d9815406fed",
+  "rows": 1000,
+  "train_rows": 800,
+  "test_rows": 200,
+  "train_churn_rate": 0.24,
+  "selected_model": "Logistic Regression",
+  "calibration": "sigmoid",
+  "calibration_brier_cv": {
+    "none": 0.1459740452052037,
+    "sigmoid": 0.13503851866555205,
+    "isotonic": 0.1363137979704645
+  },
+  "threshold": 0.2,
+  "input_columns": [
+    "age",
+    "num_dependents",
+    "estimated_salary",
+    "calls_made",
+    "sms_sent",
+    "data_used",
+    "telecom_partner",
+    "gender",
+    "state",
+    "city"
+  ],
+  "numeric_features": [
+    "age",
+    "num_dependents",
+    "estimated_salary",
+    "calls_made",
+    "sms_sent",
+    "data_used"
+  ],
+  "categorical_features": [
+    "telecom_partner",
+    "gender",
+    "state",
+    "city"
+  ],
+  "categories": {
+    "telecom_partner": [
+      "Airtel",
+      "BSNL",
+      "Reliance Jio",
+      "Vodafone"
+    ],
+    "gender": [
+      "F",
+      "M"
+    ],
+    "state": [
+      "Delhi",
+      "Karnataka",
+      "Maharashtra",
+      "Tamil Nadu",
+      "Telangana",
+      "West Bengal"
+    ],
+    "city": [
+      "Bangalore",
+      "Chennai",
+      "Delhi",
+      "Hyderabad",
+      "Kolkata",
+      "Mumbai"
+    ]
+  },
+  "baseline": {
+    "age": 45.5,
+    "num_dependents": 2.0,
+    "estimated_salary": 81060.5,
+    "calls_made": 50.0,
+    "sms_sent": 24.0,
+    "data_used": 5070.5,
+    "telecom_partner": "Reliance Jio",
+    "gender": "F",
+    "state": "Karnataka",
+    "city": "Bangalore"
+  },
+  "cv_results": {
+    "Logistic Regression": {
+      "params": {
+        "alpha": 100.0,
+        "class_weight": null
+      },
+      "cv_average_precision_mean": 0.6155948573050749,
+      "cv_average_precision_std": 0.05663756677989742,
+      "cv_roc_auc_mean": 0.8255821060786157,
+      "cv_roc_auc_std": 0.02905382463753179
+    },
+    "Decision Tree": {
+      "params": {
+        "class_weight": "balanced",
+        "max_depth": 5,
+        "min_samples_leaf": 30
+      },
+      "cv_average_precision_mean": 0.4818094320580661,
+      "cv_average_precision_std": 0.030482666524364925,
+      "cv_roc_auc_mean": 0.7647854185190447,
+      "cv_roc_auc_std": 0.031798759249075714
+    },
+    "Gradient Boosting": {
+      "params": {
+        "learning_rate": 0.1,
+        "max_depth": 1,
+        "n_estimators": 150
+      },
+      "cv_average_precision_mean": 0.5915882158233243,
+      "cv_average_precision_std": 0.05481657551163279,
+      "cv_roc_auc_mean": 0.8131844839606233,
+      "cv_roc_auc_std": 0.038724658212102844
+    },
+    "Random Forest": {
+      "params": {
+        "class_weight": "balanced",
+        "max_depth": 6,
+        "min_samples_leaf": 20
+      },
+      "cv_average_precision_mean": 0.5627638001842281,
+      "cv_average_precision_std": 0.029759374157484222,
+      "cv_roc_auc_mean": 0.8045419440548471,
+      "cv_roc_auc_std": 0.02274143321724913
+    }
+  },
+  "config": {
+    "project": {
+      "name": "Telecom Customer Churn Prediction",
+      "reference": "PRCL-0017"
+    },
+    "data": {
+      "source": "synthetic",
+      "synthetic_path": "data/synthetic/SYNTHETIC_telecom_churn.csv",
+      "csv_path": "data/raw/telecom_churn_data.csv",
+      "expected_records": 1000
+    },
+    "features": {
+      "numeric": [
+        "age",
+        "num_dependents",
+        "estimated_salary",
+        "calls_made",
+        "sms_sent",
+        "data_used"
+      ],
+      "categorical": [
+        "telecom_partner",
+        "gender",
+        "state",
+        "city"
+      ],
+      "tenure_reference_date": null
+    },
+    "ranges": {
+      "age": [
+        18,
+        100
+      ],
+      "num_dependents": [
+        0,
+        20
+      ],
+      "estimated_salary": [
+        0,
+        null
+      ],
+      "calls_made": [
+        0,
+        null
+      ],
+      "sms_sent": [
+        0,
+        null
+      ],
+      "data_used": [
+        0,
+        null
+      ]
+    },
+    "training": {
+      "random_seed": 42,
+      "test_size": 0.2,
+      "cv_folds": 5,
+      "scoring": "average_precision"
+    },
+    "decision": {
+      "cost_false_negative": 3.0,
+      "cost_false_positive": 1.0,
+      "threshold_override": null
+    },
+    "risk": {
+      "medium_from": 0.3,
+      "high_from": 0.6
+    }
+  },
+  "versions": {
+    "python": "3.12.10",
+    "scikit-learn": "1.10.0"
+  },
+  "artifact_sha256": "de9629eb51476cb4fd4c7e7175b9ff78cab67b5de7081fa26d7cde3171c645b9"
+}

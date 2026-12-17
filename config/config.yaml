@@ -1,0 +1,41 @@
+project:
+  name: Telecom Customer Churn Prediction
+  reference: PRCL-0017
+
+data:
+  # synthetic | csv | mysql. Never switches automatically.
+  source: synthetic
+  synthetic_path: data/synthetic/SYNTHETIC_telecom_churn.csv
+  csv_path: data/raw/telecom_churn_data.csv
+  expected_records: 1000
+
+features:
+  numeric: [age, num_dependents, estimated_salary, calls_made, sms_sent, data_used]
+  categorical: [telecom_partner, gender, state, city]
+  # Excluded: customer_id (identifier), pincode (high-cardinality location code),
+  # date_of_registration (no documented reference date), churn (target).
+  tenure_reference_date: null   # e.g. "2024-01-01", only if documented by the client
+
+ranges:            # [min, max]; null = unbounded
+  age: [18, 100]
+  num_dependents: [0, 20]
+  estimated_salary: [0, null]
+  calls_made: [0, null]
+  sms_sent: [0, null]
+  data_used: [0, null]
+
+training:
+  random_seed: 42
+  test_size: 0.2
+  cv_folds: 5
+  scoring: average_precision
+
+decision:
+  # ASSUMPTION, not client policy: a missed churner costs 3x a wasted retention offer.
+  cost_false_negative: 3.0
+  cost_false_positive: 1.0
+  threshold_override: null   # set 0-1 to replace the cost-based threshold
+
+risk:
+  medium_from: 0.30
+  high_from: 0.60
