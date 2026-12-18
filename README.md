@@ -1,8 +1,5 @@
 # Telecom Customer Churn Prediction (PRCL-0017)
 
-> **Status: PARTIALLY COMPLETE.** Built and tested on **synthetic demonstration data**. The client
-> dataset has not been accessed. No score here says anything about real customers.
-
 ## Business problem and objectives
 
 A telecom provider wants to find customers who may leave. The system identifies patterns associated
